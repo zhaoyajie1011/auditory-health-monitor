@@ -2,7 +2,7 @@ package com.xzhk.common.utils;
 
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.core.domain.entity.SysDictData;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.utils.spring.SpringUtils;
 
 import java.util.Collection;
@@ -28,7 +28,7 @@ public class DictUtils {
      * @param dictDatas 字典数据列表
      */
     public static void setDictCache(String key, List<SysDictData> dictDatas) {
-        SpringUtils.getBean(RedisCache.class).setCacheObject(getCacheKey(key), dictDatas);
+        SpringUtils.getBean(LocalCache.class).setCacheObject(getCacheKey(key), dictDatas);
     }
 
     /**
@@ -38,7 +38,7 @@ public class DictUtils {
      * @return dictDatas 字典数据列表
      */
     public static List<SysDictData> getDictCache(String key) {
-        List<SysDictData> cacheList = SpringUtils.getBean(RedisCache.class).getCacheObject(getCacheKey(key));
+        List<SysDictData> cacheList = SpringUtils.getBean(LocalCache.class).getCacheObject(getCacheKey(key));
         if (StringUtils.isNotNull(cacheList)) {
             return cacheList;
         }
@@ -167,15 +167,15 @@ public class DictUtils {
      * @param key 字典键
      */
     public static void removeDictCache(String key) {
-        SpringUtils.getBean(RedisCache.class).deleteObject(getCacheKey(key));
+        SpringUtils.getBean(LocalCache.class).deleteObject(getCacheKey(key));
     }
 
     /**
      * 清空字典缓存
      */
     public static void clearDictCache() {
-        Collection<String> keys = SpringUtils.getBean(RedisCache.class).keys(CacheConstants.SYS_DICT_KEY + "*");
-        SpringUtils.getBean(RedisCache.class).deleteObject(keys);
+        Collection<String> keys = SpringUtils.getBean(LocalCache.class).keys(CacheConstants.SYS_DICT_KEY + "*");
+        SpringUtils.getBean(LocalCache.class).deleteObject(keys);
     }
 
     /**

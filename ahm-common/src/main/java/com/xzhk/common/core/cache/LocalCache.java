@@ -1,4 +1,4 @@
-package com.xzhk.common.core.redis;
+package com.xzhk.common.core.cache;
 
 import org.springframework.stereotype.Component;
 
@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit;
  * 保持与原 RedisCache 相同的 API，无需修改调用方代码。
  */
 @Component
-public class RedisCache {
+public class LocalCache {
     /**
      * 缓存条目：value + 过期时间戳（-1 表示永不过期）
      */

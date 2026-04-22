@@ -3,7 +3,7 @@ package com.xzhk.framework.web.service;
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.constant.Constants;
 import com.xzhk.common.core.domain.model.LoginUser;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.utils.ServletUtils;
 import com.xzhk.common.utils.StringUtils;
 import com.xzhk.common.utils.http.UserAgentUtils;
@@ -53,7 +53,7 @@ public class TokenService {
     private static final Long MILLIS_MINUTE_TWENTY = 20 * 60 * 1000L;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     /**
      * 获取用户身份信息
@@ -69,7 +69,7 @@ public class TokenService {
                 // 解析对应的权限以及用户信息
                 String uuid = (String) claims.get(Constants.LOGIN_USER_KEY);
                 String userKey = getTokenKey(uuid);
-                LoginUser user = redisCache.getCacheObject(userKey);
+                LoginUser user = localCache.getCacheObject(userKey);
                 return user;
             } catch (Exception e) {
                 log.error("获取用户信息异常'{}'", e.getMessage());
@@ -93,7 +93,7 @@ public class TokenService {
     public void delLoginUser(String token) {
         if (StringUtils.isNotEmpty(token)) {
             String userKey = getTokenKey(token);
-            redisCache.deleteObject(userKey);
+            localCache.deleteObject(userKey);
         }
     }
 
@@ -139,7 +139,7 @@ public class TokenService {
         loginUser.setExpireTime(loginUser.getLoginTime() + expireTime * MILLIS_MINUTE);
         // 根据uuid将loginUser缓存
         String userKey = getTokenKey(loginUser.getToken());
-        redisCache.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
+        localCache.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
     }
 
     /**
@@ -220,12 +220,12 @@ public class TokenService {
     public void refreshPermissionByRoleId(Long roleId, SysPermissionService permissionService) {
         // 扫描所有在线 token
         String pattern = CacheConstants.LOGIN_TOKEN_KEY + "*";
-        Collection<String> keys = redisCache.keys(pattern);
+        Collection<String> keys = localCache.keys(pattern);
         if (keys == null || keys.isEmpty()) {
             return;
         }
         for (String key : keys) {
-            LoginUser loginUser = redisCache.getCacheObject(key);
+            LoginUser loginUser = localCache.getCacheObject(key);
             if (loginUser == null || loginUser.getUser() == null || loginUser.getUser().isAdmin()) {
                 // 管理员拥有所有权限，跳过
                 continue;

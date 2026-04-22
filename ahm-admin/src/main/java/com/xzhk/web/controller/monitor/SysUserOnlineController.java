@@ -6,7 +6,7 @@ import com.xzhk.common.core.controller.BaseController;
 import com.xzhk.common.core.domain.AjaxResult;
 import com.xzhk.common.core.domain.model.LoginUser;
 import com.xzhk.common.core.page.TableDataInfo;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.enums.BusinessType;
 import com.xzhk.common.utils.StringUtils;
 import com.xzhk.system.domain.SysUserOnline;
@@ -32,15 +32,15 @@ public class SysUserOnlineController extends BaseController {
     private ISysUserOnlineService userOnlineService;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     @PreAuthorize("@ss.hasPermi('monitor:online:list')")
     @GetMapping("/list")
     public TableDataInfo list(String ipaddr, String userName) {
-        Collection<String> keys = redisCache.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
+        Collection<String> keys = localCache.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
         List<SysUserOnline> userOnlineList = new ArrayList<SysUserOnline>();
         for (String key : keys) {
-            LoginUser user = redisCache.getCacheObject(key);
+            LoginUser user = localCache.getCacheObject(key);
             if (StringUtils.isNotEmpty(ipaddr) && StringUtils.isNotEmpty(userName)) {
                 userOnlineList.add(userOnlineService.selectOnlineByInfo(ipaddr, userName, user));
             } else if (StringUtils.isNotEmpty(ipaddr)) {
@@ -63,7 +63,7 @@ public class SysUserOnlineController extends BaseController {
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
     public AjaxResult forceLogout(@PathVariable String tokenId) {
-        redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + tokenId);
+        localCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + tokenId);
         return success();
     }
 }

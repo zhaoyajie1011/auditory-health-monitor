@@ -2,7 +2,7 @@ package com.xzhk.framework.web.service;
 
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.core.domain.entity.SysUser;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.exception.user.UserPasswordNotMatchException;
 import com.xzhk.common.exception.user.UserPasswordRetryLimitExceedException;
 import com.xzhk.common.utils.SecurityUtils;
@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class SysPasswordService {
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     @Value(value = "${user.password.maxRetryCount}")
     private int maxRetryCount;
@@ -45,7 +45,7 @@ public class SysPasswordService {
         String username = usernamePasswordAuthenticationToken.getName();
         String password = usernamePasswordAuthenticationToken.getCredentials().toString();
 
-        Integer retryCount = redisCache.getCacheObject(getCacheKey(username));
+        Integer retryCount = localCache.getCacheObject(getCacheKey(username));
 
         if (retryCount == null) {
             retryCount = 0;
@@ -57,7 +57,7 @@ public class SysPasswordService {
 
         if (!matches(user, password)) {
             retryCount = retryCount + 1;
-            redisCache.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
+            localCache.setCacheObject(getCacheKey(username), retryCount, lockTime, TimeUnit.MINUTES);
             throw new UserPasswordNotMatchException();
         } else {
             clearLoginRecordCache(username);
@@ -69,8 +69,8 @@ public class SysPasswordService {
     }
 
     public void clearLoginRecordCache(String loginName) {
-        if (redisCache.hasKey(getCacheKey(loginName))) {
-            redisCache.deleteObject(getCacheKey(loginName));
+        if (localCache.hasKey(getCacheKey(loginName))) {
+            localCache.deleteObject(getCacheKey(loginName));
         }
     }
 }

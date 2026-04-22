@@ -5,7 +5,7 @@ import com.xzhk.common.config.AhmConfig;
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.constant.Constants;
 import com.xzhk.common.core.domain.AjaxResult;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.utils.sign.Base64;
 import com.xzhk.common.utils.uuid.IdUtils;
 import com.xzhk.system.service.ISysConfigService;
@@ -35,7 +35,7 @@ public class CaptchaController {
     private Producer captchaProducerMath;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     @Autowired
     private ISysConfigService configService;
@@ -71,7 +71,7 @@ public class CaptchaController {
             image = captchaProducer.createImage(capStr);
         }
 
-        redisCache.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
+        localCache.setCacheObject(verifyKey, code, Constants.CAPTCHA_EXPIRATION, TimeUnit.MINUTES);
         // 转换流信息写出
         FastByteArrayOutputStream os = new FastByteArrayOutputStream();
         try {

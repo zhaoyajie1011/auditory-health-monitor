@@ -2,7 +2,7 @@ package com.xzhk.web.controller.monitor;
 
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.core.domain.AjaxResult;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.system.domain.SysCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,7 +17,7 @@ import java.util.*;
 @RequestMapping("/monitor/cache")
 public class CacheController {
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     private final static List<SysCache> caches = new ArrayList<>();
 
@@ -35,8 +35,8 @@ public class CacheController {
     @GetMapping()
     public AjaxResult getInfo() {
         Map<String, Object> result = new HashMap<>(2);
-        result.put("info", Map.of("cache_type", "local-memory", "total_keys", redisCache.size()));
-        result.put("dbSize", redisCache.size());
+        result.put("info", Map.of("cache_type", "local-memory", "total_keys", localCache.size()));
+        result.put("dbSize", localCache.size());
         result.put("commandStats", List.of());
         return AjaxResult.success(result);
     }
@@ -50,14 +50,14 @@ public class CacheController {
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
     @GetMapping("/getKeys/{cacheName}")
     public AjaxResult getCacheKeys(@PathVariable String cacheName) {
-        Collection<String> keys = redisCache.keys(cacheName + "*");
+        Collection<String> keys = localCache.keys(cacheName + "*");
         return AjaxResult.success(keys);
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
     @GetMapping("/getValue/{cacheName}/{cacheKey}")
     public AjaxResult getCacheValue(@PathVariable String cacheName, @PathVariable String cacheKey) {
-        Object val = redisCache.getCacheObject(cacheKey);
+        Object val = localCache.getCacheObject(cacheKey);
         SysCache sysCache = new SysCache(cacheName, cacheKey, val == null ? "" : val.toString());
         return AjaxResult.success(sysCache);
     }
@@ -65,23 +65,23 @@ public class CacheController {
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
     @DeleteMapping("/clearCacheName/{cacheName}")
     public AjaxResult clearCacheName(@PathVariable String cacheName) {
-        Collection<String> keys = redisCache.keys(cacheName + "*");
-        redisCache.deleteObject(keys);
+        Collection<String> keys = localCache.keys(cacheName + "*");
+        localCache.deleteObject(keys);
         return AjaxResult.success();
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
     @DeleteMapping("/clearCacheKey/{cacheKey}")
     public AjaxResult clearCacheKey(@PathVariable String cacheKey) {
-        redisCache.deleteObject(cacheKey);
+        localCache.deleteObject(cacheKey);
         return AjaxResult.success();
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
     @DeleteMapping("/clearCacheAll")
     public AjaxResult clearCacheAll() {
-        Collection<String> keys = redisCache.keys("*");
-        redisCache.deleteObject(keys);
+        Collection<String> keys = localCache.keys("*");
+        localCache.deleteObject(keys);
         return AjaxResult.success();
     }
 }

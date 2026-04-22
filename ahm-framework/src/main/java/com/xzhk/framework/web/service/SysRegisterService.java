@@ -5,7 +5,7 @@ import com.xzhk.common.constant.Constants;
 import com.xzhk.common.constant.UserConstants;
 import com.xzhk.common.core.domain.entity.SysUser;
 import com.xzhk.common.core.domain.model.RegisterBody;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.exception.user.CaptchaException;
 import com.xzhk.common.exception.user.CaptchaExpireException;
 import com.xzhk.common.utils.DateUtils;
@@ -33,7 +33,7 @@ public class SysRegisterService {
     private ISysConfigService configService;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     /**
      * 注册
@@ -85,8 +85,8 @@ public class SysRegisterService {
      */
     public void validateCaptcha(String username, String code, String uuid) {
         String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-        String captcha = redisCache.getCacheObject(verifyKey);
-        redisCache.deleteObject(verifyKey);
+        String captcha = localCache.getCacheObject(verifyKey);
+        localCache.deleteObject(verifyKey);
         if (captcha == null) {
             throw new CaptchaExpireException();
         }

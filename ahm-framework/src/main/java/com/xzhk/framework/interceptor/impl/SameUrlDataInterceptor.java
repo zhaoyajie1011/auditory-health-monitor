@@ -3,7 +3,7 @@ package com.xzhk.framework.interceptor.impl;
 import com.alibaba.fastjson2.JSON;
 import com.xzhk.common.annotation.RepeatSubmit;
 import com.xzhk.common.constant.CacheConstants;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.filter.RepeatedlyRequestWrapper;
 import com.xzhk.common.utils.StringUtils;
 import com.xzhk.common.utils.http.HttpHelper;
@@ -34,7 +34,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
     private String header;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     @SuppressWarnings("unchecked")
     @Override
@@ -62,7 +62,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         // 唯一标识（指定key + url + 消息头）
         String cacheRepeatKey = CacheConstants.REPEAT_SUBMIT_KEY + url + submitKey;
 
-        Object sessionObj = redisCache.getCacheObject(cacheRepeatKey);
+        Object sessionObj = localCache.getCacheObject(cacheRepeatKey);
         if (sessionObj != null) {
             Map<String, Object> sessionMap = (Map<String, Object>) sessionObj;
             if (sessionMap.containsKey(url)) {
@@ -74,7 +74,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
         }
         Map<String, Object> cacheMap = new HashMap<String, Object>();
         cacheMap.put(url, nowDataMap);
-        redisCache.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
+        localCache.setCacheObject(cacheRepeatKey, cacheMap, annotation.interval(), TimeUnit.MILLISECONDS);
         return false;
     }
 

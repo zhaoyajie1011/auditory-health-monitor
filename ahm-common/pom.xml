@@ -89,8 +89,6 @@
             <artifactId>jaxb-api</artifactId>
         </dependency>
 
-        <!-- Redis 已移除，使用本地内存缓存（单机部署） -->
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-cache</artifactId>

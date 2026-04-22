@@ -4,7 +4,7 @@ import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.constant.Constants;
 import com.xzhk.common.constant.UserConstants;
 import com.xzhk.common.core.domain.model.LoginUser;
-import com.xzhk.common.core.redis.RedisCache;
+import com.xzhk.common.core.cache.LocalCache;
 import com.xzhk.common.exception.ServiceException;
 import com.xzhk.common.exception.user.*;
 import com.xzhk.common.utils.DateUtils;
@@ -38,7 +38,7 @@ public class SysLoginService {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    private RedisCache redisCache;
+    private LocalCache localCache;
 
     @Autowired
     private ISysUserService userService;
@@ -97,12 +97,12 @@ public class SysLoginService {
         boolean captchaEnabled = configService.selectCaptchaEnabled();
         if (captchaEnabled) {
             String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-            String captcha = redisCache.getCacheObject(verifyKey);
+            String captcha = localCache.getCacheObject(verifyKey);
             if (captcha == null) {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.jcaptcha.expire")));
                 throw new CaptchaExpireException();
             }
-            redisCache.deleteObject(verifyKey);
+            localCache.deleteObject(verifyKey);
             if (!code.equalsIgnoreCase(captcha)) {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.jcaptcha.error")));
                 throw new CaptchaException();
