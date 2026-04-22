@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1920 1080"
+     preserveAspectRatio="xMidYMid slice"
+     width="100%" height="100%">
+  <defs>
+    <!-- 深色主背景渐变 -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#071e3d"/>
+      <stop offset="50%" stop-color="#0c2d52"/>
+      <stop offset="100%" stop-color="#063a38"/>
+    </linearGradient>
+    <!-- 左侧光晕 -->
+    <radialGradient id="halo1" cx="25%" cy="45%" r="50%" gradientUnits="userSpaceOnUse"
+                    fx="480" fy="486">
+      <stop offset="0%" stop-color="#1d6fad" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#071e3d" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 右下光晕 -->
+    <radialGradient id="halo2" cx="72%" cy="70%" r="42%" gradientUnits="userSpaceOnUse"
+                    fx="1382" fy="756">
+      <stop offset="0%" stop-color="#0cbfb3" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#063a38" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 顶部蓝光 -->
+    <radialGradient id="halo3" cx="55%" cy="10%" r="35%" gradientUnits="userSpaceOnUse"
+                    fx="1056" fy="108">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#071e3d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 波形发光 -->
+    <filter id="glow" x="-8%" y="-80%" width="116%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- 柔光 -->
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- 点发光 -->
+    <filter id="dot">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ① 背景底色 -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#halo1)"/>
+  <rect width="1920" height="1080" fill="url(#halo2)"/>
+  <rect width="1920" height="1080" fill="url(#halo3)"/>
+
+  <!-- ② 网格 -->
+  <g opacity="0.10" stroke="#4db8ff" stroke-width="0.6">
+    <line x1="0" y1="108" x2="1920" y2="108"/>
+    <line x1="0" y1="216" x2="1920" y2="216"/>
+    <line x1="0" y1="324" x2="1920" y2="324"/>
+    <line x1="0" y1="432" x2="1920" y2="432"/>
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="0" y1="648" x2="1920" y2="648"/>
+    <line x1="0" y1="756" x2="1920" y2="756"/>
+    <line x1="0" y1="864" x2="1920" y2="864"/>
+    <line x1="0" y1="972" x2="1920" y2="972"/>
+    <line x1="192" y1="0" x2="192" y2="1080"/>
+    <line x1="384" y1="0" x2="384" y2="1080"/>
+    <line x1="576" y1="0" x2="576" y2="1080"/>
+    <line x1="768" y1="0" x2="768" y2="1080"/>
+    <line x1="960" y1="0" x2="960" y2="1080"/>
+    <line x1="1152" y1="0" x2="1152" y2="1080"/>
+    <line x1="1344" y1="0" x2="1344" y2="1080"/>
+    <line x1="1536" y1="0" x2="1536" y2="1080"/>
+    <line x1="1728" y1="0" x2="1728" y2="1080"/>
+  </g>
+
+  <!-- ③ 左侧大耳廓装饰（半透明轮廓） -->
+  <g transform="translate(80,160) scale(4.8)" opacity="0.09" filter="url(#soft)">
+    <path d="M38 20 C16 20,0 38,0 60 C0 82,10 98,24 108 C30 112,32 118,30 125
+             C28 131,32 136,38 134 C44 132,46 126,46 120 C46 114,42 108,38 104
+             C28 96,22 82,22 60 C22 48,30 38,38 38 C46 38,54 44,56 52
+             C58 60,54 68,50 72 C46 76,46 82,50 84 C54 86,58 82,60 78
+             C66 68,68 56,64 44 C60 30,50 20,38 20 Z"
+          fill="none" stroke="#7dd3fc" stroke-width="2.2"/>
+  </g>
+
+  <!-- ④ 纯音听力图主图（左侧中央，完整带坐标系） -->
+  <!-- 坐标轴 -->
+  <g opacity="0.55" filter="url(#glow)">
+    <!-- 轴线 -->
+    <line x1="130" y1="160" x2="130" y2="730" stroke="#38bdf8" stroke-width="1.8"/>
+    <line x1="130" y1="730" x2="860" y2="730" stroke="#38bdf8" stroke-width="1.8"/>
+    <!-- 频率标签 x轴 -->
+    <text font-family="'Courier New',monospace" font-size="22" fill="#38bdf8" opacity="0.75">
+      <tspan x="195" y="776">250</tspan>
+      <tspan x="320" y="776">500</tspan>
+      <tspan x="455" y="776">1K</tspan>
+      <tspan x="578" y="776">2K</tspan>
+      <tspan x="696" y="776">4K</tspan>
+      <tspan x="806" y="776">8K</tspan>
+    </text>
+    <text x="490" y="816" font-family="'Courier New',monospace" font-size="20"
+          fill="#38bdf8" opacity="0.55" text-anchor="middle">Frequency (Hz)
+    </text>
+    <!-- dB轴标签 y轴 -->
+    <text font-family="'Courier New',monospace" font-size="20" fill="#38bdf8" opacity="0.7" text-anchor="end">
+      <tspan x="115" y="200">-10</tspan>
+      <tspan x="115" y="310">25</tspan>
+      <tspan x="115" y="415">55</tspan>
+      <tspan x="115" y="520">85</tspan>
+      <tspan x="115" y="625">110</tspan>
+    </text>
+    <text x="55" y="480" font-family="'Courier New',monospace" font-size="20"
+          fill="#38bdf8" opacity="0.55" text-anchor="middle"
+          transform="rotate(-90,55,480)">dB HL
+    </text>
+    <!-- 辅助虚线 -->
+    <line x1="130" y1="310" x2="840" y2="310" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="8,10"
+          opacity="0.4"/>
+    <line x1="130" y1="415" x2="840" y2="415" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="8,10"
+          opacity="0.4"/>
+    <line x1="130" y1="520" x2="840" y2="520" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="8,10"
+          opacity="0.4"/>
+    <!-- 频率竖虚线 -->
+    <line x1="210" y1="160" x2="210" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+    <line x1="336" y1="160" x2="336" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+    <line x1="464" y1="160" x2="464" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+    <line x1="588" y1="160" x2="588" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+    <line x1="706" y1="160" x2="706" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+    <line x1="820" y1="160" x2="820" y2="730" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="6,10"
+          opacity="0.25"/>
+  </g>
+
+  <!-- 左耳折线（蓝色 X） -->
+  <g filter="url(#glow)">
+    <polyline points="210,285 336,308 464,340 588,420 706,530 820,620"
+              fill="none" stroke="#3b82f6" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <g stroke="#3b82f6" stroke-width="3" opacity="0.95">
+      <line x1="202" y1="277" x2="218" y2="293"/>
+      <line x1="218" y1="277" x2="202" y2="293"/>
+      <line x1="328" y1="300" x2="344" y2="316"/>
+      <line x1="344" y1="300" x2="328" y2="316"/>
+      <line x1="456" y1="332" x2="472" y2="348"/>
+      <line x1="472" y1="332" x2="456" y2="348"/>
+      <line x1="580" y1="412" x2="596" y2="428"/>
+      <line x1="596" y1="412" x2="580" y2="428"/>
+      <line x1="698" y1="522" x2="714" y2="538"/>
+      <line x1="714" y1="522" x2="698" y2="538"/>
+      <line x1="812" y1="612" x2="828" y2="628"/>
+      <line x1="828" y1="612" x2="812" y2="628"/>
+    </g>
+  </g>
+
+  <!-- 右耳折线（红色 O） -->
+  <g filter="url(#glow)">
+    <polyline points="210,268 336,290 464,318 588,398 706,505 820,600"
+              fill="none" stroke="#f87171" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <g fill="none" stroke="#f87171" stroke-width="3" opacity="0.9">
+      <circle cx="210" cy="268" r="9"/>
+      <circle cx="336" cy="290" r="9"/>
+      <circle cx="464" cy="318" r="9"/>
+      <circle cx="588" cy="398" r="9"/>
+      <circle cx="706" cy="505" r="9"/>
+      <circle cx="820" cy="600" r="9"/>
+    </g>
+  </g>
+
+  <!-- 图例 -->
+  <g opacity="0.72" font-family="'Courier New',monospace" font-size="22" fill="#cbd5e1">
+    <line x1="140" y1="856" x2="190" y2="856" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="159" y1="847" x2="171" y2="859"/>
+    <line x1="171" y1="847" x2="159" y2="859"/>
+    <text x="200" y="862" fill="#3b82f6">左耳（Air Conduction）</text>
+    <line x1="140" y1="896" x2="190" y2="896" stroke="#f87171" stroke-width="3"/>
+    <circle cx="165" cy="896" r="8" fill="none" stroke="#f87171" stroke-width="2.5"/>
+    <text x="200" y="902" fill="#f87171">右耳（Air Conduction）</text>
+  </g>
+
+  <!-- ⑤ 中央声波同心弧（中间偏右，背景装饰） -->
+  <g transform="translate(1100, 480)" opacity="0.18" filter="url(#soft)">
+    <path d="M0,-80  A 80,80  0 0,1 0,80" fill="none" stroke="#0cbfb3" stroke-width="4"/>
+    <path d="M0,-130 A130,130 0 0,1 0,130" fill="none" stroke="#0cbfb3" stroke-width="3.5"/>
+    <path d="M0,-185 A185,185 0 0,1 0,185" fill="none" stroke="#0cbfb3" stroke-width="3"/>
+    <path d="M0,-245 A245,245 0 0,1 0,245" fill="none" stroke="#0cbfb3" stroke-width="2.5"/>
+    <path d="M0,-310 A310,310 0 0,1 0,310" fill="none" stroke="#0cbfb3" stroke-width="2"/>
+    <path d="M0,-380 A380,380 0 0,1 0,380" fill="none" stroke="#0cbfb3" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="12" fill="#0cbfb3" opacity="0.9"/>
+    <circle cx="0" cy="0" r="5" fill="#7ef4ec"/>
+  </g>
+
+  <!-- ⑥ 底部心电/声纹波形（全宽装饰条） -->
+  <g filter="url(#glow)" opacity="0.28">
+    <polyline
+      points="0,965
+              80,965  110,900  130,1030  150,895  170,965
+              260,965  280,935  300,995  320,910  355,965
+              440,965  460,940  480,988  500,918  530,965
+              620,965  640,928  660,1004 680,912  710,965
+              800,965  820,945  840,982  860,922  890,965
+              980,965  1000,938 1020,992 1040,915 1065,965
+              1150,965 1170,942 1190,988 1210,920 1235,965
+              1920,965"
+      fill="none" stroke="#0cbfb3" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ⑦ 浮动数据卡片（左侧图表右方、登录框左侧区域） -->
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- 卡片1 -->
+    <g transform="translate(920, 180)" opacity="0.52">
+      <rect width="240" height="100" rx="12"
+            fill="#0c2d52" fill-opacity="0.85"
+            stroke="#38bdf8" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="18" y="34" font-size="16" fill="#38bdf8" opacity="0.8">听力级别</text>
+      <text x="18" y="68" font-size="28" font-weight="700" fill="#7dd3fc">轻度损失</text>
+      <text x="18" y="88" font-size="14" fill="#94a3b8">PTA 26 ~ 40 dB HL</text>
+      <circle cx="220" cy="22" r="8" fill="#f59e0b" opacity="0.9"/>
+    </g>
+    <!-- 卡片2 -->
+    <g transform="translate(920, 310)" opacity="0.48">
+      <rect width="240" height="100" rx="12"
+            fill="#063a38" fill-opacity="0.85"
+            stroke="#0cbfb3" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="18" y="34" font-size="16" fill="#0cbfb3" opacity="0.8">高频阈值</text>
+      <text x="18" y="68" font-size="28" font-weight="700" fill="#6ee7b7">4000 Hz</text>
+      <text x="18" y="88" font-size="14" fill="#94a3b8">双耳均值 41 dB</text>
+      <circle cx="220" cy="22" r="8" fill="#10b981" opacity="0.9"/>
+    </g>
+    <!-- 卡片3 -->
+    <g transform="translate(920, 440)" opacity="0.44">
+      <rect width="240" height="100" rx="12"
+            fill="#1e1b4b" fill-opacity="0.85"
+            stroke="#818cf8" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="18" y="34" font-size="16" fill="#818cf8" opacity="0.8">今日检测</text>
+      <text x="18" y="68" font-size="32" font-weight="700" fill="#a5b4fc">128 例</text>
+      <text x="18" y="88" font-size="14" fill="#94a3b8">较昨日 +12</text>
+      <circle cx="220" cy="22" r="8" fill="#6366f1" opacity="0.9"/>
+    </g>
+    <!-- 卡片4 -->
+    <g transform="translate(920, 570)" opacity="0.40">
+      <rect width="240" height="100" rx="12"
+            fill="#0c2d52" fill-opacity="0.85"
+            stroke="#f87171" stroke-width="1" stroke-opacity="0.45"/>
+      <text x="18" y="34" font-size="16" fill="#f87171" opacity="0.8">噪声暴露风险</text>
+      <text x="18" y="68" font-size="28" font-weight="700" fill="#fca5a5">中等风险</text>
+      <text x="18" y="88" font-size="14" fill="#94a3b8">建议佩戴防护耳塞</text>
+      <circle cx="220" cy="22" r="8" fill="#ef4444" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- ⑧ 散点粒子 -->
+  <g filter="url(#dot)" opacity="0.55">
+    <circle cx="870" cy="120" r="4" fill="#38bdf8"/>
+    <circle cx="1080" cy="68" r="3" fill="#7dd3fc"/>
+    <circle cx="1200" cy="188" r="3.5" fill="#0cbfb3"/>
+    <circle cx="1580" cy="100" r="4" fill="#6ee7b7"/>
+    <circle cx="1760" cy="260" r="3" fill="#38bdf8"/>
+    <circle cx="1840" cy="540" r="3.5" fill="#0cbfb3"/>
+    <circle cx="970" cy="830" r="3" fill="#7dd3fc"/>
+    <circle cx="360" cy="920" r="4" fill="#38bdf8"/>
+    <circle cx="180" cy="808" r="3" fill="#6ee7b7"/>
+    <circle cx="1650" cy="800" r="3.5" fill="#0cbfb3"/>
+    <circle cx="730" cy="88" r="3" fill="#a5b4fc"/>
+    <circle cx="1430" cy="310" r="3" fill="#38bdf8"/>
+  </g>
+
+  <!-- ⑨ 系统名称（左下角） -->
+  <text x="88" y="1042"
+        font-family="'PingFang SC','Microsoft YaHei',sans-serif"
+        font-size="22" letter-spacing="4" fill="#38bdf8" opacity="0.35">
+    听觉健康监测系统 · Auditory Health Monitor
+  </text>
+</svg>
+
