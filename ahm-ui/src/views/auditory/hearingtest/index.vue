@@ -5,6 +5,7 @@
       <i class="el-icon-headset"></i>
       <span>{{ filterPatientName }}</span>
       <span class="sub">的听力测试档案</span>
+      <el-button size="mini" icon="el-icon-s-unfold" class="back-btn" style="margin-left:auto" @click="clearPatientFilter">查看全部</el-button>
       <el-button size="mini" icon="el-icon-back" class="back-btn" @click="$router.push('/auditory/patient')">返回患者列表</el-button>
     </div>
 
@@ -109,7 +110,11 @@
             <el-table-column label="ID" prop="testId" width="60" align="center">
               <template slot-scope="s"><span class="id-badge">#{{ s.row.testId }}</span></template>
             </el-table-column>
-            <el-table-column label="患者" prop="patientName" width="90" />
+            <el-table-column label="患者" prop="patientName" width="90">
+              <template slot-scope="s">
+                <span class="patient-link" @click="selectPatient(s.row)">{{ s.row.patientName }}</span>
+              </template>
+            </el-table-column>
             <el-table-column label="测试日期" prop="testDate" width="112" align="center">
               <template slot-scope="s"><span class="date-chip"><i class="el-icon-date"></i> {{ s.row.testDate }}</span></template>
             </el-table-column>
@@ -377,6 +382,23 @@ export default {
       })
     },
     handleQuery() { this.queryParams.pageNum = 1; this.getList() },
+    selectPatient(row) {
+      this.filterPatientId = row.patientId
+      this.filterPatientName = row.patientName
+      this.queryParams.patientId = row.patientId
+      this.queryParams.patientName = ''
+      this.queryParams.pageNum = 1
+      this.getList()
+      this.loadAllDates()
+    },
+    clearPatientFilter() {
+      this.filterPatientId = null
+      this.filterPatientName = ''
+      this.queryParams.patientId = null
+      this.queryParams.pageNum = 1
+      this.getList()
+      this.loadAllDates()
+    },
     resetQuery() {
       this.queryParams.patientName = ''
       this.queryParams.hearingGrade = ''
@@ -486,7 +508,7 @@ export default {
 }
 .patient-banner i { font-size: 20px; margin-right: 8px; }
 .patient-banner .sub { font-size: 13px; font-weight: 400; margin-left: 4px; opacity: 0.85; }
-.back-btn { margin-left: auto; color: #fff; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.15); }
+.back-btn { color: #fff; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.15); margin-left: 8px; }
 
 .main-layout { margin: 0 !important; }
 .left-panel { padding-right: 8px !important; }
@@ -536,6 +558,8 @@ export default {
 .table-wrap { background: #fff; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; }
 .id-badge { font-size: 11px; background: #f9f0ff; color: #722ed1; padding: 1px 6px; border-radius: 10px; font-weight: 600; }
 .date-chip { font-size: 12px; color: #722ed1; }
+.patient-link { color: #1890ff; cursor: pointer; font-weight: 500; }
+.patient-link:hover { text-decoration: underline; }
 .pta-val { font-weight: 600; font-size: 13px; }
 
 /* 听力图对话框 */

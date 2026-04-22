@@ -68,7 +68,15 @@ const user = {
           const user = res.user
           let avatar = user.avatar || ""
           if (!isHttp(avatar)) {
-            avatar = (isEmpty(avatar)) ? defAva : process.env.VUE_APP_BASE_API + avatar
+            if (isEmpty(avatar)) {
+              avatar = defAva
+            } else {
+              // 前后端同端口部署时 VUE_APP_BASE_API='/'，拼接会产生 //profile/... 被浏览器
+              // 解析为协议相对 URL（把 profile 当域名）。此处统一去掉重复的前导斜杠。
+              const base = process.env.VUE_APP_BASE_API.replace(/\/$/, '') // 去掉末尾 /
+              const path = avatar.startsWith('/') ? avatar : '/' + avatar   // 保证头部有 /
+              avatar = base + path
+            }
           }
           if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
             commit('SET_ROLES', res.roles)

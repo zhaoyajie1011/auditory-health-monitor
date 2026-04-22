@@ -5,6 +5,7 @@
       <i class="el-icon-user-solid"></i>
       <span>{{ filterPatientName }}</span>
       <span class="sub">的调查问卷档案</span>
+      <el-button size="mini" icon="el-icon-s-unfold" class="back-btn" style="margin-left:auto" @click="clearPatientFilter">查看全部</el-button>
       <el-button size="mini" icon="el-icon-back" class="back-btn" @click="$router.push('/auditory/patient')">返回患者列表</el-button>
     </div>
 
@@ -109,7 +110,11 @@
             <el-table-column label="问卷ID" prop="qId" width="72" align="center">
               <template slot-scope="s"><span class="id-badge">#{{ s.row.qId }}</span></template>
             </el-table-column>
-            <el-table-column label="患者" prop="patientName" width="90" />
+            <el-table-column label="患者" prop="patientName" width="90">
+              <template slot-scope="s">
+                <span class="patient-link" @click="selectPatient(s.row)">{{ s.row.patientName }}</span>
+              </template>
+            </el-table-column>
             <el-table-column label="调查日期" prop="surveyDate" width="115" align="center">
               <template slot-scope="s"><span class="date-chip"><i class="el-icon-date"></i> {{ s.row.surveyDate }}</span></template>
             </el-table-column>
@@ -517,6 +522,23 @@ export default {
       })
     },
     handleQuery() { this.queryParams.pageNum = 1; this.getList() },
+    selectPatient(row) {
+      this.filterPatientId = row.patientId
+      this.filterPatientName = row.patientName
+      this.queryParams.patientId = row.patientId
+      this.queryParams.patientName = ''
+      this.queryParams.pageNum = 1
+      this.getList()
+      this.loadAllDates()
+    },
+    clearPatientFilter() {
+      this.filterPatientId = null
+      this.filterPatientName = ''
+      this.queryParams.patientId = null
+      this.queryParams.pageNum = 1
+      this.getList()
+      this.loadAllDates()
+    },
     resetQuery() {
       this.queryParams.patientName = ''
       this.queryParams.surveyDate = null
@@ -587,7 +609,7 @@ export default {
 }
 .patient-banner i { font-size: 20px; margin-right: 8px; }
 .patient-banner .sub { font-size: 13px; font-weight: 400; margin-left: 4px; opacity: 0.85; }
-.back-btn { margin-left: auto; color: #fff; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.15); }
+.back-btn { color: #fff; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.15); margin-left: 8px; }
 
 .main-layout { margin: 0 !important; }
 .left-panel { padding-right: 8px !important; }
@@ -646,6 +668,8 @@ export default {
 .date-chip { font-size: 12px; color: #1890ff; }
 .smoke-badge { font-size: 12px; color: #555; padding: 2px 6px; border-radius: 10px; background: #f5f5f5; }
 .smoke-badge.smoke-yes { background: #fff7e6; color: #d46b08; }
+.patient-link { color: #1890ff; cursor: pointer; font-weight: 500; }
+.patient-link:hover { text-decoration: underline; }
 
 .questionnaire-form >>> .el-form-item__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 36px; }
 </style>

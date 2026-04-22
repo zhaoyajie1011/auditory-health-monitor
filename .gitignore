@@ -47,3 +47,6 @@ nbdist/
 !*/build/*.xml
 /D:/
 /doc/
+
+# 前端打包产物（由 build.sh 自动生成，不纳入版本控制）
+ahm-admin/src/main/resources/static/

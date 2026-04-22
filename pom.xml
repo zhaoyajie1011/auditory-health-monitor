@@ -10,7 +10,7 @@
 
     <name>ahm</name>
     <url></url>
-    <description>若依管理系统</description>
+    <description>听力健康监测系统</description>
     
     <properties>
         <ahm.version>3.9.2</ahm.version>
