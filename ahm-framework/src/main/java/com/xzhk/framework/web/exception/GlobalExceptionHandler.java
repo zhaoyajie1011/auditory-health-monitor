@@ -1,5 +1,12 @@
 package com.xzhk.framework.web.exception;
 
+import com.xzhk.common.constant.HttpStatus;
+import com.xzhk.common.core.domain.AjaxResult;
+import com.xzhk.common.core.text.Convert;
+import com.xzhk.common.exception.DemoModeException;
+import com.xzhk.common.exception.ServiceException;
+import com.xzhk.common.utils.StringUtils;
+import com.xzhk.common.utils.html.EscapeUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -14,14 +21,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.io.IOException;
-
-import com.xzhk.common.constant.HttpStatus;
-import com.xzhk.common.core.domain.AjaxResult;
-import com.xzhk.common.core.text.Convert;
-import com.xzhk.common.exception.DemoModeException;
-import com.xzhk.common.exception.ServiceException;
-import com.xzhk.common.utils.StringUtils;
-import com.xzhk.common.utils.html.EscapeUtil;
 
 /**
  * 全局异常处理器

@@ -3,39 +3,39 @@
 <mapper namespace="com.xzhk.system.mapper.auditory.AhmHearingTestMapper">
 
     <resultMap type="com.xzhk.system.domain.auditory.AhmHearingTest" id="AhmHearingTestResult">
-        <result property="testId"       column="test_id"/>
-        <result property="patientId"    column="patient_id"/>
-        <result property="patientName"  column="patient_name"/>
-        <result property="testDate"     column="test_date"/>
-        <result property="testType"     column="test_type"/>
-        <result property="tester"       column="tester"/>
-        <result property="hospital"     column="hospital"/>
-        <result property="left250hz"    column="left_250hz"/>
-        <result property="left500hz"    column="left_500hz"/>
-        <result property="left1000hz"   column="left_1000hz"/>
-        <result property="left2000hz"   column="left_2000hz"/>
-        <result property="left3000hz"   column="left_3000hz"/>
-        <result property="left4000hz"   column="left_4000hz"/>
-        <result property="left6000hz"   column="left_6000hz"/>
-        <result property="left8000hz"   column="left_8000hz"/>
-        <result property="right250hz"   column="right_250hz"/>
-        <result property="right500hz"   column="right_500hz"/>
-        <result property="right1000hz"  column="right_1000hz"/>
-        <result property="right2000hz"  column="right_2000hz"/>
-        <result property="right3000hz"  column="right_3000hz"/>
-        <result property="right4000hz"  column="right_4000hz"/>
-        <result property="right6000hz"  column="right_6000hz"/>
-        <result property="right8000hz"  column="right_8000hz"/>
-        <result property="leftPta"      column="left_pta"/>
-        <result property="rightPta"     column="right_pta"/>
+        <result property="testId" column="test_id"/>
+        <result property="patientId" column="patient_id"/>
+        <result property="patientName" column="patient_name"/>
+        <result property="testDate" column="test_date"/>
+        <result property="testType" column="test_type"/>
+        <result property="tester" column="tester"/>
+        <result property="hospital" column="hospital"/>
+        <result property="left250hz" column="left_250hz"/>
+        <result property="left500hz" column="left_500hz"/>
+        <result property="left1000hz" column="left_1000hz"/>
+        <result property="left2000hz" column="left_2000hz"/>
+        <result property="left3000hz" column="left_3000hz"/>
+        <result property="left4000hz" column="left_4000hz"/>
+        <result property="left6000hz" column="left_6000hz"/>
+        <result property="left8000hz" column="left_8000hz"/>
+        <result property="right250hz" column="right_250hz"/>
+        <result property="right500hz" column="right_500hz"/>
+        <result property="right1000hz" column="right_1000hz"/>
+        <result property="right2000hz" column="right_2000hz"/>
+        <result property="right3000hz" column="right_3000hz"/>
+        <result property="right4000hz" column="right_4000hz"/>
+        <result property="right6000hz" column="right_6000hz"/>
+        <result property="right8000hz" column="right_8000hz"/>
+        <result property="leftPta" column="left_pta"/>
+        <result property="rightPta" column="right_pta"/>
         <result property="hearingGrade" column="hearing_grade"/>
-        <result property="conclusion"   column="conclusion"/>
-        <result property="remark"       column="remark"/>
-        <result property="delFlag"      column="del_flag"/>
-        <result property="createBy"     column="create_by"/>
-        <result property="createTime"   column="create_time"/>
-        <result property="updateBy"     column="update_by"/>
-        <result property="updateTime"   column="update_time"/>
+        <result property="conclusion" column="conclusion"/>
+        <result property="remark" column="remark"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
     </resultMap>
 
     <sql id="selectHearingTestVo">
@@ -44,12 +44,15 @@
         LEFT JOIN ahm_patient p ON t.patient_id = p.patient_id
     </sql>
 
-    <select id="selectHearingTestList" parameterType="com.xzhk.system.domain.auditory.AhmHearingTest" resultMap="AhmHearingTestResult">
+    <select id="selectHearingTestList" parameterType="com.xzhk.system.domain.auditory.AhmHearingTest"
+            resultMap="AhmHearingTestResult">
         <include refid="selectHearingTestVo"/>
         <where>
             AND t.del_flag = '0'
             <if test="patientId != null">AND t.patient_id = #{patientId}</if>
-            <if test="patientName != null and patientName != ''">AND p.patient_name LIKE CONCAT('%',#{patientName},'%')</if>
+            <if test="patientName != null and patientName != ''">AND p.patient_name LIKE
+                CONCAT('%',#{patientName},'%')
+            </if>
             <if test="hearingGrade != null and hearingGrade != ''">AND t.hearing_grade = #{hearingGrade}</if>
             <if test="testDate != null">AND DATE(t.test_date) = #{testDate}</if>
         </where>
@@ -67,17 +70,20 @@
         ORDER BY t.test_date DESC
     </select>
 
-    <insert id="insertHearingTest" parameterType="com.xzhk.system.domain.auditory.AhmHearingTest" useGeneratedKeys="true" keyProperty="testId">
+    <insert id="insertHearingTest" parameterType="com.xzhk.system.domain.auditory.AhmHearingTest"
+            useGeneratedKeys="true" keyProperty="testId">
         INSERT INTO ahm_hearing_test (
-            patient_id, test_date, test_type, tester, hospital,
-            left_250hz, left_500hz, left_1000hz, left_2000hz, left_3000hz, left_4000hz, left_6000hz, left_8000hz,
-            right_250hz, right_500hz, right_1000hz, right_2000hz, right_3000hz, right_4000hz, right_6000hz, right_8000hz,
-            left_pta, right_pta, hearing_grade, conclusion, remark, del_flag, create_by, create_time
+        patient_id, test_date, test_type, tester, hospital,
+        left_250hz, left_500hz, left_1000hz, left_2000hz, left_3000hz, left_4000hz, left_6000hz, left_8000hz,
+        right_250hz, right_500hz, right_1000hz, right_2000hz, right_3000hz, right_4000hz, right_6000hz, right_8000hz,
+        left_pta, right_pta, hearing_grade, conclusion, remark, del_flag, create_by, create_time
         ) VALUES (
-            #{patientId}, #{testDate}, #{testType}, #{tester}, #{hospital},
-            #{left250hz}, #{left500hz}, #{left1000hz}, #{left2000hz}, #{left3000hz}, #{left4000hz}, #{left6000hz}, #{left8000hz},
-            #{right250hz}, #{right500hz}, #{right1000hz}, #{right2000hz}, #{right3000hz}, #{right4000hz}, #{right6000hz}, #{right8000hz},
-            #{leftPta}, #{rightPta}, #{hearingGrade}, #{conclusion}, #{remark}, '0', #{createBy}, #{createTime}
+        #{patientId}, #{testDate}, #{testType}, #{tester}, #{hospital},
+        #{left250hz}, #{left500hz}, #{left1000hz}, #{left2000hz}, #{left3000hz}, #{left4000hz}, #{left6000hz},
+        #{left8000hz},
+        #{right250hz}, #{right500hz}, #{right1000hz}, #{right2000hz}, #{right3000hz}, #{right4000hz}, #{right6000hz},
+        #{right8000hz},
+        #{leftPta}, #{rightPta}, #{hearingGrade}, #{conclusion}, #{remark}, '0', #{createBy}, #{createTime}
         )
     </insert>
 

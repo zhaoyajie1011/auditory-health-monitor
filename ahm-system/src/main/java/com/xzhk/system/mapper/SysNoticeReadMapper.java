@@ -1,18 +1,18 @@
 package com.xzhk.system.mapper;
 
-import java.util.List;
-import java.util.Map;
-import org.apache.ibatis.annotations.Param;
 import com.xzhk.system.domain.SysNotice;
 import com.xzhk.system.domain.SysNoticeRead;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * 公告已读记录 数据层
  *
  * @author xzhk
  */
-public interface SysNoticeReadMapper
-{
+public interface SysNoticeReadMapper {
     /**
      * 新增已读记录（忽略重复）
      *
@@ -59,7 +59,7 @@ public interface SysNoticeReadMapper
     /**
      * 查询已阅读某公告的用户列表
      *
-     * @param noticeId 公告ID
+     * @param noticeId    公告ID
      * @param searchValue 搜索值
      * @return 已读用户列表
      */

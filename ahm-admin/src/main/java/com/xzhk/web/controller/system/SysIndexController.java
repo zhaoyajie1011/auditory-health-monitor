@@ -1,17 +1,17 @@
 package com.xzhk.web.controller.system;
 
-import java.util.Map;
-
-import com.xzhk.common.utils.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
 import com.xzhk.common.config.AhmConfig;
 import com.xzhk.common.core.domain.AjaxResult;
 import com.xzhk.common.core.domain.entity.SysUser;
 import com.xzhk.common.utils.SecurityUtils;
+import com.xzhk.common.utils.StringUtils;
 import com.xzhk.system.service.ISysUserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 /**
  * 首页

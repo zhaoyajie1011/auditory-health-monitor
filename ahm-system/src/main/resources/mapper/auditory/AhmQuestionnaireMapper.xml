@@ -3,69 +3,69 @@
 <mapper namespace="com.xzhk.system.mapper.auditory.AhmQuestionnaireMapper">
 
     <resultMap type="com.xzhk.system.domain.auditory.AhmQuestionnaire" id="AhmQuestionnaireResult">
-        <result property="qId"                          column="q_id"/>
-        <result property="patientId"                    column="patient_id"/>
-        <result property="patientName"                  column="patient_name"/>
-        <result property="surveyDate"                   column="survey_date"/>
-        <result property="familyHearingLoss"            column="family_hearing_loss"/>
-        <result property="chronicDiseases"              column="chronic_diseases"/>
-        <result property="traumaHistory"                column="trauma_history"/>
-        <result property="earHistory"                   column="ear_history"/>
-        <result property="earHistoryDetail"             column="ear_history_detail"/>
-        <result property="ototoxicDrugs"                column="ototoxic_drugs"/>
-        <result property="chemicalExposure"             column="chemical_exposure"/>
-        <result property="longTermMedication"           column="long_term_medication"/>
-        <result property="medicationDetail"             column="medication_detail"/>
-        <result property="smoking"                      column="smoking"/>
-        <result property="smokingAmount"                column="smoking_amount"/>
-        <result property="alcohol"                      column="alcohol"/>
-        <result property="noiseQ1Firearm"               column="noise_q1_firearm"/>
-        <result property="noiseQ2Occupational"          column="noise_q2_occupational"/>
-        <result property="noiseQ3Daily"                 column="noise_q3_daily"/>
-        <result property="noiseQ4Tinnitus"              column="noise_q4_tinnitus"/>
-        <result property="noiseQ5HearingLoss"           column="noise_q5_hearing_loss"/>
-        <result property="noiseQ6EarPain"               column="noise_q6_ear_pain"/>
-        <result property="noiseQ7MachineFreq"           column="noise_q7_machine_freq"/>
-        <result property="noiseQ7MachineDuration"       column="noise_q7_machine_duration"/>
-        <result property="noiseQ7MachineProtection"     column="noise_q7_machine_protection"/>
-        <result property="noiseQ8VehicleFreq"           column="noise_q8_vehicle_freq"/>
-        <result property="noiseQ8VehicleDuration"       column="noise_q8_vehicle_duration"/>
-        <result property="noiseQ8VehicleProtection"     column="noise_q8_vehicle_protection"/>
-        <result property="noiseQ9EventFreq"             column="noise_q9_event_freq"/>
-        <result property="noiseQ9EventDuration"         column="noise_q9_event_duration"/>
-        <result property="noiseQ9EventProtection"       column="noise_q9_event_protection"/>
-        <result property="noiseQ10MotoFreq"             column="noise_q10_moto_freq"/>
-        <result property="noiseQ10MotoDuration"         column="noise_q10_moto_duration"/>
-        <result property="noiseQ10MotoProtection"       column="noise_q10_moto_protection"/>
-        <result property="noiseQ11PlaneFreq"            column="noise_q11_plane_freq"/>
-        <result property="noiseQ11PlaneDuration"        column="noise_q11_plane_duration"/>
-        <result property="noiseQ11PlaneProtection"      column="noise_q11_plane_protection"/>
-        <result property="noiseQ12ShootFreq"            column="noise_q12_shoot_freq"/>
-        <result property="noiseQ12RifleRounds"          column="noise_q12_rifle_rounds"/>
-        <result property="noiseQ12PistolRounds"         column="noise_q12_pistol_rounds"/>
-        <result property="noiseQ12ShootProtection"      column="noise_q12_shoot_protection"/>
-        <result property="noiseQ13InstrumentFreq"       column="noise_q13_instrument_freq"/>
-        <result property="noiseQ13InstrumentType"       column="noise_q13_instrument_type"/>
-        <result property="noiseQ13InstrumentDuration"   column="noise_q13_instrument_duration"/>
+        <result property="qId" column="q_id"/>
+        <result property="patientId" column="patient_id"/>
+        <result property="patientName" column="patient_name"/>
+        <result property="surveyDate" column="survey_date"/>
+        <result property="familyHearingLoss" column="family_hearing_loss"/>
+        <result property="chronicDiseases" column="chronic_diseases"/>
+        <result property="traumaHistory" column="trauma_history"/>
+        <result property="earHistory" column="ear_history"/>
+        <result property="earHistoryDetail" column="ear_history_detail"/>
+        <result property="ototoxicDrugs" column="ototoxic_drugs"/>
+        <result property="chemicalExposure" column="chemical_exposure"/>
+        <result property="longTermMedication" column="long_term_medication"/>
+        <result property="medicationDetail" column="medication_detail"/>
+        <result property="smoking" column="smoking"/>
+        <result property="smokingAmount" column="smoking_amount"/>
+        <result property="alcohol" column="alcohol"/>
+        <result property="noiseQ1Firearm" column="noise_q1_firearm"/>
+        <result property="noiseQ2Occupational" column="noise_q2_occupational"/>
+        <result property="noiseQ3Daily" column="noise_q3_daily"/>
+        <result property="noiseQ4Tinnitus" column="noise_q4_tinnitus"/>
+        <result property="noiseQ5HearingLoss" column="noise_q5_hearing_loss"/>
+        <result property="noiseQ6EarPain" column="noise_q6_ear_pain"/>
+        <result property="noiseQ7MachineFreq" column="noise_q7_machine_freq"/>
+        <result property="noiseQ7MachineDuration" column="noise_q7_machine_duration"/>
+        <result property="noiseQ7MachineProtection" column="noise_q7_machine_protection"/>
+        <result property="noiseQ8VehicleFreq" column="noise_q8_vehicle_freq"/>
+        <result property="noiseQ8VehicleDuration" column="noise_q8_vehicle_duration"/>
+        <result property="noiseQ8VehicleProtection" column="noise_q8_vehicle_protection"/>
+        <result property="noiseQ9EventFreq" column="noise_q9_event_freq"/>
+        <result property="noiseQ9EventDuration" column="noise_q9_event_duration"/>
+        <result property="noiseQ9EventProtection" column="noise_q9_event_protection"/>
+        <result property="noiseQ10MotoFreq" column="noise_q10_moto_freq"/>
+        <result property="noiseQ10MotoDuration" column="noise_q10_moto_duration"/>
+        <result property="noiseQ10MotoProtection" column="noise_q10_moto_protection"/>
+        <result property="noiseQ11PlaneFreq" column="noise_q11_plane_freq"/>
+        <result property="noiseQ11PlaneDuration" column="noise_q11_plane_duration"/>
+        <result property="noiseQ11PlaneProtection" column="noise_q11_plane_protection"/>
+        <result property="noiseQ12ShootFreq" column="noise_q12_shoot_freq"/>
+        <result property="noiseQ12RifleRounds" column="noise_q12_rifle_rounds"/>
+        <result property="noiseQ12PistolRounds" column="noise_q12_pistol_rounds"/>
+        <result property="noiseQ12ShootProtection" column="noise_q12_shoot_protection"/>
+        <result property="noiseQ13InstrumentFreq" column="noise_q13_instrument_freq"/>
+        <result property="noiseQ13InstrumentType" column="noise_q13_instrument_type"/>
+        <result property="noiseQ13InstrumentDuration" column="noise_q13_instrument_duration"/>
         <result property="noiseQ13InstrumentProtection" column="noise_q13_instrument_protection"/>
-        <result property="noiseQ14MusicFreq"            column="noise_q14_music_freq"/>
-        <result property="noiseQ14HeadphoneType"        column="noise_q14_headphone_type"/>
-        <result property="noiseQ14MusicDuration"        column="noise_q14_music_duration"/>
-        <result property="noiseQ15SpeakerFreq"          column="noise_q15_speaker_freq"/>
-        <result property="noiseQ15SpeakerDuration"      column="noise_q15_speaker_duration"/>
-        <result property="noiseQ16SummerNoise"          column="noise_q16_summer_noise"/>
-        <result property="noiseQ16SummerDesc"           column="noise_q16_summer_desc"/>
-        <result property="noiseQ16SummerHours"          column="noise_q16_summer_hours"/>
-        <result property="noiseQ16SummerProtection"     column="noise_q16_summer_protection"/>
-        <result property="noiseQ17_3yrNoise"            column="noise_q17_3yr_noise"/>
-        <result property="noiseQ17_3yrDesc"             column="noise_q17_3yr_desc"/>
-        <result property="noiseQ17_3yrHours"            column="noise_q17_3yr_hours"/>
-        <result property="noiseQ17_3yrProtection"       column="noise_q17_3yr_protection"/>
-        <result property="delFlag"                      column="del_flag"/>
-        <result property="createBy"                     column="create_by"/>
-        <result property="createTime"                   column="create_time"/>
-        <result property="updateBy"                     column="update_by"/>
-        <result property="updateTime"                   column="update_time"/>
+        <result property="noiseQ14MusicFreq" column="noise_q14_music_freq"/>
+        <result property="noiseQ14HeadphoneType" column="noise_q14_headphone_type"/>
+        <result property="noiseQ14MusicDuration" column="noise_q14_music_duration"/>
+        <result property="noiseQ15SpeakerFreq" column="noise_q15_speaker_freq"/>
+        <result property="noiseQ15SpeakerDuration" column="noise_q15_speaker_duration"/>
+        <result property="noiseQ16SummerNoise" column="noise_q16_summer_noise"/>
+        <result property="noiseQ16SummerDesc" column="noise_q16_summer_desc"/>
+        <result property="noiseQ16SummerHours" column="noise_q16_summer_hours"/>
+        <result property="noiseQ16SummerProtection" column="noise_q16_summer_protection"/>
+        <result property="noiseQ17_3yrNoise" column="noise_q17_3yr_noise"/>
+        <result property="noiseQ17_3yrDesc" column="noise_q17_3yr_desc"/>
+        <result property="noiseQ17_3yrHours" column="noise_q17_3yr_hours"/>
+        <result property="noiseQ17_3yrProtection" column="noise_q17_3yr_protection"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
     </resultMap>
 
     <sql id="selectQuestionnaireVo">
@@ -74,12 +74,15 @@
         LEFT JOIN ahm_patient p ON q.patient_id = p.patient_id
     </sql>
 
-    <select id="selectQuestionnaireList" parameterType="com.xzhk.system.domain.auditory.AhmQuestionnaire" resultMap="AhmQuestionnaireResult">
+    <select id="selectQuestionnaireList" parameterType="com.xzhk.system.domain.auditory.AhmQuestionnaire"
+            resultMap="AhmQuestionnaireResult">
         <include refid="selectQuestionnaireVo"/>
         <where>
             AND q.del_flag = '0'
             <if test="patientId != null">AND q.patient_id = #{patientId}</if>
-            <if test="patientName != null and patientName != ''">AND p.patient_name LIKE CONCAT('%',#{patientName},'%')</if>
+            <if test="patientName != null and patientName != ''">AND p.patient_name LIKE
+                CONCAT('%',#{patientName},'%')
+            </if>
             <if test="surveyDate != null">AND DATE(q.survey_date) = #{surveyDate}</if>
         </where>
         ORDER BY q.create_time DESC
@@ -96,43 +99,46 @@
         ORDER BY q.survey_date DESC
     </select>
 
-    <insert id="insertQuestionnaire" parameterType="com.xzhk.system.domain.auditory.AhmQuestionnaire" useGeneratedKeys="true" keyProperty="qId">
+    <insert id="insertQuestionnaire" parameterType="com.xzhk.system.domain.auditory.AhmQuestionnaire"
+            useGeneratedKeys="true" keyProperty="qId">
         INSERT INTO ahm_questionnaire (
-            patient_id, survey_date, family_hearing_loss, chronic_diseases, trauma_history,
-            ear_history, ear_history_detail, ototoxic_drugs, chemical_exposure, long_term_medication,
-            medication_detail, smoking, smoking_amount, alcohol,
-            noise_q1_firearm, noise_q2_occupational, noise_q3_daily, noise_q4_tinnitus,
-            noise_q5_hearing_loss, noise_q6_ear_pain,
-            noise_q7_machine_freq, noise_q7_machine_duration, noise_q7_machine_protection,
-            noise_q8_vehicle_freq, noise_q8_vehicle_duration, noise_q8_vehicle_protection,
-            noise_q9_event_freq, noise_q9_event_duration, noise_q9_event_protection,
-            noise_q10_moto_freq, noise_q10_moto_duration, noise_q10_moto_protection,
-            noise_q11_plane_freq, noise_q11_plane_duration, noise_q11_plane_protection,
-            noise_q12_shoot_freq, noise_q12_rifle_rounds, noise_q12_pistol_rounds, noise_q12_shoot_protection,
-            noise_q13_instrument_freq, noise_q13_instrument_type, noise_q13_instrument_duration, noise_q13_instrument_protection,
-            noise_q14_music_freq, noise_q14_headphone_type, noise_q14_music_duration,
-            noise_q15_speaker_freq, noise_q15_speaker_duration,
-            noise_q16_summer_noise, noise_q16_summer_desc, noise_q16_summer_hours, noise_q16_summer_protection,
-            noise_q17_3yr_noise, noise_q17_3yr_desc, noise_q17_3yr_hours, noise_q17_3yr_protection,
-            del_flag, create_by, create_time
+        patient_id, survey_date, family_hearing_loss, chronic_diseases, trauma_history,
+        ear_history, ear_history_detail, ototoxic_drugs, chemical_exposure, long_term_medication,
+        medication_detail, smoking, smoking_amount, alcohol,
+        noise_q1_firearm, noise_q2_occupational, noise_q3_daily, noise_q4_tinnitus,
+        noise_q5_hearing_loss, noise_q6_ear_pain,
+        noise_q7_machine_freq, noise_q7_machine_duration, noise_q7_machine_protection,
+        noise_q8_vehicle_freq, noise_q8_vehicle_duration, noise_q8_vehicle_protection,
+        noise_q9_event_freq, noise_q9_event_duration, noise_q9_event_protection,
+        noise_q10_moto_freq, noise_q10_moto_duration, noise_q10_moto_protection,
+        noise_q11_plane_freq, noise_q11_plane_duration, noise_q11_plane_protection,
+        noise_q12_shoot_freq, noise_q12_rifle_rounds, noise_q12_pistol_rounds, noise_q12_shoot_protection,
+        noise_q13_instrument_freq, noise_q13_instrument_type, noise_q13_instrument_duration,
+        noise_q13_instrument_protection,
+        noise_q14_music_freq, noise_q14_headphone_type, noise_q14_music_duration,
+        noise_q15_speaker_freq, noise_q15_speaker_duration,
+        noise_q16_summer_noise, noise_q16_summer_desc, noise_q16_summer_hours, noise_q16_summer_protection,
+        noise_q17_3yr_noise, noise_q17_3yr_desc, noise_q17_3yr_hours, noise_q17_3yr_protection,
+        del_flag, create_by, create_time
         ) VALUES (
-            #{patientId}, #{surveyDate}, #{familyHearingLoss}, #{chronicDiseases}, #{traumaHistory},
-            #{earHistory}, #{earHistoryDetail}, #{ototoxicDrugs}, #{chemicalExposure}, #{longTermMedication},
-            #{medicationDetail}, #{smoking}, #{smokingAmount}, #{alcohol},
-            #{noiseQ1Firearm}, #{noiseQ2Occupational}, #{noiseQ3Daily}, #{noiseQ4Tinnitus},
-            #{noiseQ5HearingLoss}, #{noiseQ6EarPain},
-            #{noiseQ7MachineFreq}, #{noiseQ7MachineDuration}, #{noiseQ7MachineProtection},
-            #{noiseQ8VehicleFreq}, #{noiseQ8VehicleDuration}, #{noiseQ8VehicleProtection},
-            #{noiseQ9EventFreq}, #{noiseQ9EventDuration}, #{noiseQ9EventProtection},
-            #{noiseQ10MotoFreq}, #{noiseQ10MotoDuration}, #{noiseQ10MotoProtection},
-            #{noiseQ11PlaneFreq}, #{noiseQ11PlaneDuration}, #{noiseQ11PlaneProtection},
-            #{noiseQ12ShootFreq}, #{noiseQ12RifleRounds}, #{noiseQ12PistolRounds}, #{noiseQ12ShootProtection},
-            #{noiseQ13InstrumentFreq}, #{noiseQ13InstrumentType}, #{noiseQ13InstrumentDuration}, #{noiseQ13InstrumentProtection},
-            #{noiseQ14MusicFreq}, #{noiseQ14HeadphoneType}, #{noiseQ14MusicDuration},
-            #{noiseQ15SpeakerFreq}, #{noiseQ15SpeakerDuration},
-            #{noiseQ16SummerNoise}, #{noiseQ16SummerDesc}, #{noiseQ16SummerHours}, #{noiseQ16SummerProtection},
-            #{noiseQ17_3yrNoise}, #{noiseQ17_3yrDesc}, #{noiseQ17_3yrHours}, #{noiseQ17_3yrProtection},
-            '0', #{createBy}, #{createTime}
+        #{patientId}, #{surveyDate}, #{familyHearingLoss}, #{chronicDiseases}, #{traumaHistory},
+        #{earHistory}, #{earHistoryDetail}, #{ototoxicDrugs}, #{chemicalExposure}, #{longTermMedication},
+        #{medicationDetail}, #{smoking}, #{smokingAmount}, #{alcohol},
+        #{noiseQ1Firearm}, #{noiseQ2Occupational}, #{noiseQ3Daily}, #{noiseQ4Tinnitus},
+        #{noiseQ5HearingLoss}, #{noiseQ6EarPain},
+        #{noiseQ7MachineFreq}, #{noiseQ7MachineDuration}, #{noiseQ7MachineProtection},
+        #{noiseQ8VehicleFreq}, #{noiseQ8VehicleDuration}, #{noiseQ8VehicleProtection},
+        #{noiseQ9EventFreq}, #{noiseQ9EventDuration}, #{noiseQ9EventProtection},
+        #{noiseQ10MotoFreq}, #{noiseQ10MotoDuration}, #{noiseQ10MotoProtection},
+        #{noiseQ11PlaneFreq}, #{noiseQ11PlaneDuration}, #{noiseQ11PlaneProtection},
+        #{noiseQ12ShootFreq}, #{noiseQ12RifleRounds}, #{noiseQ12PistolRounds}, #{noiseQ12ShootProtection},
+        #{noiseQ13InstrumentFreq}, #{noiseQ13InstrumentType}, #{noiseQ13InstrumentDuration},
+        #{noiseQ13InstrumentProtection},
+        #{noiseQ14MusicFreq}, #{noiseQ14HeadphoneType}, #{noiseQ14MusicDuration},
+        #{noiseQ15SpeakerFreq}, #{noiseQ15SpeakerDuration},
+        #{noiseQ16SummerNoise}, #{noiseQ16SummerDesc}, #{noiseQ16SummerHours}, #{noiseQ16SummerProtection},
+        #{noiseQ17_3yrNoise}, #{noiseQ17_3yrDesc}, #{noiseQ17_3yrHours}, #{noiseQ17_3yrProtection},
+        '0', #{createBy}, #{createTime}
         )
     </insert>
 

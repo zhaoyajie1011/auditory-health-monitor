@@ -1,14 +1,14 @@
 package com.xzhk.common.utils;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.xzhk.common.constant.CacheConstants;
 import com.xzhk.common.core.domain.entity.SysDictData;
 import com.xzhk.common.core.redis.RedisCache;
 import com.xzhk.common.utils.spring.SpringUtils;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 字典工具类

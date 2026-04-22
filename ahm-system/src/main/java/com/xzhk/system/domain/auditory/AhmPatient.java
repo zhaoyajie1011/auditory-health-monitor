@@ -1,11 +1,12 @@
 package com.xzhk.system.domain.auditory;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.xzhk.common.annotation.Excel;
 import com.xzhk.common.core.domain.BaseEntity;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
 
 /**
  * 患者基础信息
@@ -33,7 +34,9 @@ public class AhmPatient extends BaseEntity {
     @Excel(name = "出生年月", width = 30, dateFormat = "yyyy-MM-dd")
     private Date birthDate;
 
-    /** 年龄（根据出生年月自动计算） */
+    /**
+     * 年龄（根据出生年月自动计算）
+     */
     private Integer age;
 
     @Excel(name = "身高(cm)")
@@ -62,38 +65,133 @@ public class AhmPatient extends BaseEntity {
 
     private String delFlag;
 
-    public Long getPatientId() { return patientId; }
-    public void setPatientId(Long patientId) { this.patientId = patientId; }
-    public String getHospital() { return hospital; }
-    public void setHospital(String hospital) { this.hospital = hospital; }
-    public String getPatientNo() { return patientNo; }
-    public void setPatientNo(String patientNo) { this.patientNo = patientNo; }
-    public String getPatientName() { return patientName; }
-    public void setPatientName(String patientName) { this.patientName = patientName; }
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    public Date getBirthDate() { return birthDate; }
-    public void setBirthDate(Date birthDate) { this.birthDate = birthDate; }
-    public Integer getAge() { return age; }
-    public void setAge(Integer age) { this.age = age; }
-    public java.math.BigDecimal getHeight() { return height; }
-    public void setHeight(java.math.BigDecimal height) { this.height = height; }
-    public java.math.BigDecimal getWeight() { return weight; }
-    public void setWeight(java.math.BigDecimal weight) { this.weight = weight; }
-    public String getEthnicity() { return ethnicity; }
-    public void setEthnicity(String ethnicity) { this.ethnicity = ethnicity; }
-    public String getOccupation() { return occupation; }
-    public void setOccupation(String occupation) { this.occupation = occupation; }
-    public String getMilitaryBranch() { return militaryBranch; }
-    public void setMilitaryBranch(String militaryBranch) { this.militaryBranch = militaryBranch; }
-    public Integer getWorkYears() { return workYears; }
-    public void setWorkYears(Integer workYears) { this.workYears = workYears; }
-    public String getEducationLevel() { return educationLevel; }
-    public void setEducationLevel(String educationLevel) { this.educationLevel = educationLevel; }
-    public String getPhone() { return phone; }
-    public void setPhone(String phone) { this.phone = phone; }
-    public String getDelFlag() { return delFlag; }
-    public void setDelFlag(String delFlag) { this.delFlag = delFlag; }
+    public Long getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Long patientId) {
+        this.patientId = patientId;
+    }
+
+    public String getHospital() {
+        return hospital;
+    }
+
+    public void setHospital(String hospital) {
+        this.hospital = hospital;
+    }
+
+    public String getPatientNo() {
+        return patientNo;
+    }
+
+    public void setPatientNo(String patientNo) {
+        this.patientNo = patientNo;
+    }
+
+    public String getPatientName() {
+        return patientName;
+    }
+
+    public void setPatientName(String patientName) {
+        this.patientName = patientName;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(Date birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public java.math.BigDecimal getHeight() {
+        return height;
+    }
+
+    public void setHeight(java.math.BigDecimal height) {
+        this.height = height;
+    }
+
+    public java.math.BigDecimal getWeight() {
+        return weight;
+    }
+
+    public void setWeight(java.math.BigDecimal weight) {
+        this.weight = weight;
+    }
+
+    public String getEthnicity() {
+        return ethnicity;
+    }
+
+    public void setEthnicity(String ethnicity) {
+        this.ethnicity = ethnicity;
+    }
+
+    public String getOccupation() {
+        return occupation;
+    }
+
+    public void setOccupation(String occupation) {
+        this.occupation = occupation;
+    }
+
+    public String getMilitaryBranch() {
+        return militaryBranch;
+    }
+
+    public void setMilitaryBranch(String militaryBranch) {
+        this.militaryBranch = militaryBranch;
+    }
+
+    public Integer getWorkYears() {
+        return workYears;
+    }
+
+    public void setWorkYears(Integer workYears) {
+        this.workYears = workYears;
+    }
+
+    public String getEducationLevel() {
+        return educationLevel;
+    }
+
+    public void setEducationLevel(String educationLevel) {
+        this.educationLevel = educationLevel;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getDelFlag() {
+        return delFlag;
+    }
+
+    public void setDelFlag(String delFlag) {
+        this.delFlag = delFlag;
+    }
 
     @Override
     public String toString() {

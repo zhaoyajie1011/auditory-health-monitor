@@ -1,9 +1,5 @@
 package com.xzhk.web.controller.auditory;
 
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
 import com.xzhk.common.annotation.Log;
 import com.xzhk.common.core.controller.BaseController;
 import com.xzhk.common.core.domain.AjaxResult;
@@ -11,6 +7,11 @@ import com.xzhk.common.core.page.TableDataInfo;
 import com.xzhk.common.enums.BusinessType;
 import com.xzhk.system.domain.auditory.AhmQuestionnaire;
 import com.xzhk.system.service.auditory.IAhmQuestionnaireService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 调查问卷管理

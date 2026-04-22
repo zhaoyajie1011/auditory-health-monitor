@@ -2,12 +2,11 @@ package com.xzhk.common.enums;
 
 /**
  * 操作状态
- * 
+ *
  * @author xzhk
  *
  */
-public enum BusinessStatus
-{
+public enum BusinessStatus {
     /**
      * 成功
      */

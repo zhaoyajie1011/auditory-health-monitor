@@ -1,16 +1,16 @@
 package com.xzhk.system.service;
 
+import com.xzhk.system.domain.SysNotice;
+
 import java.util.List;
 import java.util.Map;
-import com.xzhk.system.domain.SysNotice;
 
 /**
  * 公告已读记录 服务层
  *
  * @author xzhk
  */
-public interface ISysNoticeReadService
-{
+public interface ISysNoticeReadService {
     /**
      * 标记已读（幂等，重复调用不报错）
      *
@@ -47,7 +47,7 @@ public interface ISysNoticeReadService
     /**
      * 查询已阅读某公告的用户列表
      *
-     * @param noticeId  公告ID
+     * @param noticeId    公告ID
      * @param searchValue 搜索值
      * @return 已读用户列表
      */

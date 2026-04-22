@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round">
   <!-- 耳朵外轮廓 -->
   <path d="M6 9a6 6 0 1 1 12 0c0 3.5-2 5-3 6.5C14 17.5 14 19 12.5 19c-1.5 0-2-1.5-1.5-3"/>
   <!-- 内耳道 -->
