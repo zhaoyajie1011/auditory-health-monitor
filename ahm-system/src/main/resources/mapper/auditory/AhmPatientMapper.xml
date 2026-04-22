@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzhk.system.mapper.auditory.AhmPatientMapper">
+
+    <resultMap type="com.xzhk.system.domain.auditory.AhmPatient" id="AhmPatientResult">
+        <result property="patientId"       column="patient_id"/>
+        <result property="hospital"        column="hospital"/>
+        <result property="patientNo"       column="patient_no"/>
+        <result property="patientName"     column="patient_name"/>
+        <result property="gender"          column="gender"/>
+        <result property="birthDate"       column="birth_date"/>
+        <result property="height"          column="height"/>
+        <result property="weight"          column="weight"/>
+        <result property="ethnicity"       column="ethnicity"/>
+        <result property="occupation"      column="occupation"/>
+        <result property="militaryBranch"  column="military_branch"/>
+        <result property="workYears"       column="work_years"/>
+        <result property="educationLevel"  column="education_level"/>
+        <result property="phone"           column="phone"/>
+        <result property="remark"          column="remark"/>
+        <result property="delFlag"         column="del_flag"/>
+        <result property="createBy"        column="create_by"/>
+        <result property="createTime"      column="create_time"/>
+        <result property="updateBy"        column="update_by"/>
+        <result property="updateTime"      column="update_time"/>
+    </resultMap>
+
+    <sql id="selectPatientVo">
+        SELECT patient_id, hospital, patient_no, patient_name, gender, birth_date,
+               TIMESTAMPDIFF(YEAR, birth_date, CURDATE()) AS age,
+               height, weight, ethnicity, occupation, military_branch, work_years,
+               education_level, phone, remark, del_flag, create_by, create_time, update_by, update_time
+        FROM ahm_patient
+    </sql>
+
+    <select id="selectPatientList" parameterType="com.xzhk.system.domain.auditory.AhmPatient" resultMap="AhmPatientResult">
+        <include refid="selectPatientVo"/>
+        <where>
+            AND del_flag = '0'
+            <if test="patientName != null and patientName != ''">AND patient_name LIKE CONCAT('%', #{patientName}, '%')</if>
+            <if test="hospital != null and hospital != ''">AND hospital LIKE CONCAT('%', #{hospital}, '%')</if>
+            <if test="patientNo != null and patientNo != ''">AND patient_no = #{patientNo}</if>
+            <if test="gender != null and gender != ''">AND gender = #{gender}</if>
+            <if test="militaryBranch != null and militaryBranch != ''">AND military_branch = #{militaryBranch}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectPatientById" parameterType="Long" resultMap="AhmPatientResult">
+        <include refid="selectPatientVo"/>
+        WHERE patient_id = #{patientId} AND del_flag = '0'
+    </select>
+
+    <insert id="insertPatient" parameterType="com.xzhk.system.domain.auditory.AhmPatient" useGeneratedKeys="true" keyProperty="patientId">
+        INSERT INTO ahm_patient (
+            hospital, patient_no, patient_name, gender, birth_date, height, weight,
+            ethnicity, occupation, military_branch, work_years, education_level, phone,
+            remark, del_flag, create_by, create_time
+        ) VALUES (
+            #{hospital}, #{patientNo}, #{patientName}, #{gender}, #{birthDate}, #{height}, #{weight},
+            #{ethnicity}, #{occupation}, #{militaryBranch}, #{workYears}, #{educationLevel}, #{phone},
+            #{remark}, '0', #{createBy}, #{createTime}
+        )
+    </insert>
+
+    <update id="updatePatient" parameterType="com.xzhk.system.domain.auditory.AhmPatient">
+        UPDATE ahm_patient
+        <set>
+            <if test="hospital != null">hospital = #{hospital},</if>
+            <if test="patientNo != null">patient_no = #{patientNo},</if>
+            <if test="patientName != null and patientName != ''">patient_name = #{patientName},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="birthDate != null">birth_date = #{birthDate},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="ethnicity != null">ethnicity = #{ethnicity},</if>
+            <if test="occupation != null">occupation = #{occupation},</if>
+            <if test="militaryBranch != null">military_branch = #{militaryBranch},</if>
+            <if test="workYears != null">work_years = #{workYears},</if>
+            <if test="educationLevel != null">education_level = #{educationLevel},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy},
+            update_time = #{updateTime}
+        </set>
+        WHERE patient_id = #{patientId}
+    </update>
+
+    <update id="deletePatientById" parameterType="Long">
+        UPDATE ahm_patient SET del_flag = '2' WHERE patient_id = #{patientId}
+    </update>
+
+    <update id="deletePatientByIds" parameterType="Long">
+        UPDATE ahm_patient SET del_flag = '2' WHERE patient_id IN
+        <foreach collection="array" item="patientId" open="(" separator="," close=")">#{patientId}</foreach>
+    </update>
+
+</mapper>
+

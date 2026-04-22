@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzhk.system.mapper.auditory.AhmDashboardMapper">
+
+    <select id="countPatientTotal" resultType="Long">
+        SELECT COUNT(*) FROM ahm_patient WHERE del_flag = '0'
+    </select>
+
+    <select id="countPatientThisMonth" resultType="Long">
+        SELECT COUNT(*) FROM ahm_patient
+        WHERE del_flag = '0'
+          AND DATE_FORMAT(create_time, '%Y-%m') = DATE_FORMAT(NOW(), '%Y-%m')
+    </select>
+
+    <select id="countQuestionnaireTotal" resultType="Long">
+        SELECT COUNT(*) FROM ahm_questionnaire WHERE del_flag = '0'
+    </select>
+
+    <select id="countHearingTestTotal" resultType="Long">
+        SELECT COUNT(*) FROM ahm_hearing_test WHERE del_flag = '0'
+    </select>
+
+    <select id="selectHearingGradeDistribution" resultType="com.xzhk.system.domain.auditory.AhmDashboardStats$GradeCount">
+        SELECT hearing_grade AS grade, COUNT(*) AS count
+        FROM ahm_hearing_test
+        WHERE del_flag = '0' AND hearing_grade IS NOT NULL AND hearing_grade != ''
+        GROUP BY hearing_grade
+        ORDER BY FIELD(hearing_grade, '正常', '轻度', '中度', '中重度', '重度', '极重度')
+    </select>
+
+    <select id="countMale" resultType="Long">
+        SELECT COUNT(*) FROM ahm_patient WHERE del_flag = '0' AND gender = '0'
+    </select>
+
+    <select id="countFemale" resultType="Long">
+        SELECT COUNT(*) FROM ahm_patient WHERE del_flag = '0' AND gender = '1'
+    </select>
+
+    <select id="selectPatientTrend" resultType="com.xzhk.system.domain.auditory.AhmDashboardStats$MonthCount">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS month, COUNT(*) AS count
+        FROM ahm_patient
+        WHERE del_flag = '0'
+          AND create_time >= DATE_SUB(NOW(), INTERVAL 5 MONTH)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month ASC
+    </select>
+
+    <select id="selectTestTrend" resultType="com.xzhk.system.domain.auditory.AhmDashboardStats$MonthCount">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS month, COUNT(*) AS count
+        FROM ahm_hearing_test
+        WHERE del_flag = '0'
+          AND create_time >= DATE_SUB(NOW(), INTERVAL 5 MONTH)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month ASC
+    </select>
+
+    <select id="selectAgeDistribution" resultType="com.xzhk.system.domain.auditory.AhmDashboardStats$AgeCount">
+        SELECT
+            CASE
+                WHEN age &lt; 20 THEN '&lt;20岁'
+                WHEN age BETWEEN 20 AND 29 THEN '20-29岁'
+                WHEN age BETWEEN 30 AND 39 THEN '30-39岁'
+                WHEN age BETWEEN 40 AND 49 THEN '40-49岁'
+                WHEN age BETWEEN 50 AND 59 THEN '50-59岁'
+                ELSE '≥60岁'
+            END AS ageRange,
+            COUNT(*) AS count
+        FROM (
+            SELECT TIMESTAMPDIFF(YEAR, birth_date, CURDATE()) AS age
+            FROM ahm_patient WHERE del_flag = '0' AND birth_date IS NOT NULL
+        ) t
+        GROUP BY ageRange
+        ORDER BY FIELD(ageRange, '&lt;20岁','20-29岁','30-39岁','40-49岁','50-59岁','≥60岁')
+    </select>
+
+    <select id="selectNoiseFreqStats" resultType="com.xzhk.system.domain.auditory.AhmDashboardStats$NoiseFreqStat">
+        SELECT label, AVG(score) AS avgScore FROM (
+            SELECT '枪械噪声(Q1)' AS label,
+                CASE noise_q1_firearm WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END AS score
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q1_firearm IS NOT NULL
+            UNION ALL
+            SELECT '职业噪声(Q2)',
+                CASE noise_q2_occupational WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q2_occupational IS NOT NULL
+            UNION ALL
+            SELECT '日常噪声(Q3)',
+                CASE noise_q3_daily WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q3_daily IS NOT NULL
+            UNION ALL
+            SELECT '耳鸣史(Q4)',
+                CASE noise_q4_tinnitus WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q4_tinnitus IS NOT NULL
+            UNION ALL
+            SELECT '听力下降(Q5)',
+                CASE noise_q5_hearing_loss WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q5_hearing_loss IS NOT NULL
+            UNION ALL
+            SELECT '耳痛史(Q6)',
+                CASE noise_q6_ear_pain WHEN '从不' THEN 0 WHEN '偶尔' THEN 1 WHEN '有时' THEN 2 WHEN '经常' THEN 3 WHEN '总是' THEN 4 ELSE NULL END
+            FROM ahm_questionnaire WHERE del_flag = '0' AND noise_q6_ear_pain IS NOT NULL
+        ) tmp
+        GROUP BY label
+    </select>
+
+</mapper>
+

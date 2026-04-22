@@ -226,6 +226,90 @@ VALUES (1, '小学以下', '1', 'ahm_education', '', 'default', 'N', '0', 'admin
        (4, '大学', '4', 'ahm_education', '', 'default', 'N', '0', 'admin', sysdate(), ''),
        (5, '研究生以上', '5', 'ahm_education', '', 'default', 'N', '0', 'admin', sysdate(), '');
 
+-- 字典数据：民族
+INSERT INTO sys_dict_type (dict_name, dict_type, status, create_by, create_time, remark)
+VALUES ('民族', 'ahm_ethnicity', '0', 'admin', sysdate(), '患者民族字典');
+INSERT INTO sys_dict_data (dict_sort, dict_label, dict_value, dict_type, css_class, list_class, is_default, status, create_by, create_time, remark)
+VALUES
+  ( 1, '汉族',       '汉族',       'ahm_ethnicity', '', 'default', 'Y', '0', 'admin', sysdate(), ''),
+  ( 2, '壮族',       '壮族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 3, '满族',       '满族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 4, '回族',       '回族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 5, '苗族',       '苗族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 6, '维吾尔族',   '维吾尔族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 7, '土家族',     '土家族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 8, '彝族',       '彝族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 9, '蒙古族',     '蒙古族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (10, '藏族',       '藏族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (11, '布依族',     '布依族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (12, '侗族',       '侗族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (13, '瑶族',       '瑶族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (14, '朝鲜族',     '朝鲜族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (15, '白族',       '白族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (16, '哈尼族',     '哈尼族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (17, '哈萨克族',   '哈萨克族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (18, '黎族',       '黎族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (19, '傣族',       '傣族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (20, '畲族',       '畲族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (21, '傈僳族',     '傈僳族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (22, '仡佬族',     '仡佬族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (23, '东乡族',     '东乡族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (24, '高山族',     '高山族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (25, '拉祜族',     '拉祜族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (26, '水族',       '水族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (27, '佤族',       '佤族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (28, '纳西族',     '纳西族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (29, '羌族',       '羌族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (30, '土族',       '土族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (31, '仫佬族',     '仫佬族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (32, '锡伯族',     '锡伯族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (33, '柯尔克孜族', '柯尔克孜族', 'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (34, '达斡尔族',   '达斡尔族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (35, '景颇族',     '景颇族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (36, '毛南族',     '毛南族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (37, '撒拉族',     '撒拉族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (38, '塔吉克族',   '塔吉克族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (39, '阿昌族',     '阿昌族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (40, '普米族',     '普米族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (41, '鄂温克族',   '鄂温克族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (42, '怒族',       '怒族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (43, '京族',       '京族',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (44, '基诺族',     '基诺族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (45, '德昂族',     '德昂族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (46, '保安族',     '保安族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (47, '裕固族',     '裕固族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (48, '乌孜别克族', '乌孜别克族', 'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (49, '俄罗斯族',   '俄罗斯族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (50, '鄂伦春族',   '鄂伦春族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (51, '门巴族',     '门巴族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (52, '珞巴族',     '珞巴族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (53, '赫哲族',     '赫哲族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (54, '独龙族',     '独龙族',     'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (55, '塔塔尔族',   '塔塔尔族',   'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (56, '其他',       '其他',       'ahm_ethnicity', '', 'default', 'N', '0', 'admin', sysdate(), '');
+
+-- 字典数据：职业
+INSERT INTO sys_dict_type (dict_name, dict_type, status, create_by, create_time, remark)
+VALUES ('职业', 'ahm_occupation', '0', 'admin', sysdate(), '患者职业字典');
+INSERT INTO sys_dict_data (dict_sort, dict_label, dict_value, dict_type, css_class, list_class, is_default, status, create_by, create_time, remark)
+VALUES
+  ( 1, '现役军人',   '现役军人',   'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 2, '士官',       '士官',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 3, '军官',       '军官',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 4, '文职人员',   '文职人员',   'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 5, '工人',       '工人',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 6, '农民',       '农民',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 7, '教师',       '教师',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 8, '医生/护士',  '医生/护士',  'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  ( 9, '工程师/技术员', '工程师/技术员', 'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (10, '公务员',     '公务员',     'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (11, '警察/消防员', '警察/消防员', 'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (12, '驾驶员',     '驾驶员',     'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (13, '销售/商业',  '销售/商业',  'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (14, '学生',       '学生',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (15, '退役军人',   '退役军人',   'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), ''),
+  (16, '其他',       '其他',       'ahm_occupation', '', 'default', 'N', '0', 'admin', sysdate(), '');
+
 -- 字典数据：听力级别
 INSERT INTO sys_dict_type (dict_name, dict_type, status, create_by, create_time, remark)
 VALUES ('听力级别', 'ahm_hearing_grade', '0', 'admin', sysdate(), '听力级别（WHO标准）');
